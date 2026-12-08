@@ -9,5 +9,36 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-181354-D5E6-DDMOGThreeAttachmentVerticesAtLeastFourCyclesMinimumLength",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $p\\ge 4$, let $p\\overrightarrow{C_L}$ be the disjoint union of $p$ directed cycles of common length $L\\ge 3$. Call $L$ feasible if this union can be attached by the unshifted weighted sum to some finite difference distance magic oriented base with its given difference distance magic labeling, with exactly three base vertices incident to the added arcs and with the combined labeling still difference distance magic.\n\nDetermine the least feasible $L$ for every $p\\ge 4$. Prove that it equals $3$ when $4\\mid p$ or when $p$ is odd and $p\\ge 7$, and equals $4$ when $p=5$ or $p\\equiv 2\\pmod 4$. In each case the stated length must be attained, and every feasible length must be at least that large.",
+          "title": "Minimum common cycle length with three attachment vertices and at least four directed cycles",
+          "value": "Determines the shortest common cycle length for every remaining cycle count at exactly three attachment vertices. It identifies precisely when triangles suffice and proves that quadrilaterals attain the sharp bound for five cycles and for counts congruent to two modulo four."
+        },
+        "zh": {
+          "statement": "对每个整数 $p\\ge 4$，令 $p\\overrightarrow{C_L}$ 为 $p$ 条公共长度为 $L\\ge 3$ 的有向循环的不交并。若存在某个有限差分距离魔术有向基图，使这些循环能以无平移加权和接到带有指定差分距离魔术标号的基图上，恰有三个基图顶点与新增弧关联，且合并后的标号仍为差分距离魔术标号，则称 $L$ 可行。\n\n求每个 $p\\ge 4$ 的最小可行 $L$。证明当 $4\\mid p$ 或 $p$ 为奇数且 $p\\ge 7$ 时，该最小值为 $3$。当 $p=5$ 或 $p\\equiv 2\\pmod 4$ 时，该最小值为 $4$。每种情形均须证明所给长度可以达到，且所有可行长度均不小于它。",
+          "title": "恰有三个连接点且至少有四条有向循环时的最小公共循环长度",
+          "value": "确定恰有三个连接点时每个至少为四的循环个数对应的最短公共循环长度。它精确刻画三角形构造可行的情形，并证明在五条循环及循环个数模四余二时，四边形构造达到尖锐下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Roza Aceska",
+          "McKailyn Lort",
+          "Allison Ripperger",
+          "Zach Wilcher"
+        ],
+        "locator": "arXiv:2611.10196v1, Question 1.10 with s = 3 and p ≥ 4, under Definitions 1.4–1.5.",
+        "path": "README.md",
+        "prior_credit": "Aceska, Lort, Ripperger and Wilcher pose Question 1.10 and prove the exact minimum at p = 4, s = 3 in Corollary 2.3. Repeating the paper’s four-triangle construction in consecutive blocks gives attainment for positive multiples of four. The fixed TrureTuring declaration threeNode_minimum_lengths_ge_four proves the complete classification for p ≥ 4, including the odd counts and the cases with minimum four.",
+        "revision": "3bc0471fe86d35b1bf39dc83d2a6509de5b7a789",
+        "sha256": "ac42e7fba029f66c88463e4b770015e7dfe27ebf7b0e0e790308eb19fbf030b5"
+      },
+      "state": "preparing",
+      "target_digest": "8f13146e2c13f0c3378890cffc313f85b3858695ea6f891b72beac9dc9bfa94b"
+    }
+  }
 }
