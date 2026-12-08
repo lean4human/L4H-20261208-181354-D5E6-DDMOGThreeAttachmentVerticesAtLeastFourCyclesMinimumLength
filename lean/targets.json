@@ -24,6 +24,30 @@
           "value": "确定恰有三个连接点时每个至少为四的循环个数对应的最短公共循环长度。它精确刻画三角形构造可行的情形，并证明在五条循环及循环个数模四余二时，四边形构造达到尖锐下界。"
         }
       },
+      "review": {
+        "boundary_cases": "L begins at 3. For p equal to 4, 5, 6 and 7, the results are 3, 4, 4 and 3. The adjacent three-attachment entry covers p equal to 1, 2 and 3.",
+        "correspondence": {
+          "conclusion": "The exact minimum is 3 for multiples of four and odd counts at least seven, and 4 for five cycles and for counts congruent to two modulo four.",
+          "correspondence": "The Lean bijection exhausts the consecutive ornament labels. Used magnitudes index the attachments and the signed sums describe precisely the changes at base vertices. The edgeless base realizes the reverse implication. IsLeast includes attainment and minimality.",
+          "definitions": "Definitions 1.1–1.2 supply the signed weights and DDM labeling. Definitions 1.4–1.5 specify the unshifted join, consecutive labeling and attachment count.",
+          "hypotheses": "The directed cycles are disjoint and have a common length at least 3. Feasibility uses some finite oriented DDM base and retains its specified consecutive labeling.",
+          "reviewer": "site-review-yM8lTZFCt9oXW6u9U8O535ww1qBPpZEX_-ToL4A1hkY",
+          "scope": "Question 1.10 for exactly three attachments and all p at least 4. Corollary 2.3 settles p equal to 4 at the source. The fixed upstream theorem covers the entire present domain.",
+          "source_statement": "Question 1.10 asks the minimum common directed-cycle length for fixed p and s. This registration fixes s at 3 and ranges over p at least 4."
+        },
+        "dependencies": "Original arXiv v1 definitions and Theorem 1.7, Corollary 2.3 with Figure 4, plus WeightedSum.exists_cycleLabel_iff_attachment and Classification.threeNode_minimum_lengths_ge_four at the pinned TrureTuring revision.",
+        "domains": "Natural p, L and n, finite vertex set Fin p × Fin L, integer offset labels and integer signed weights.",
+        "evidence": {
+          "audit_sha256": "9e30db186173e8025ce70128dcfd01caedefa130881a99b6eef8ed13157ff6a4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6b4881a8d138b08795a467a9074fc156636a4c30bfff7020e00391effcdcccce"
+        },
+        "nonvacuity": "The attained length is part of the target itself. An eligible oriented base exists for each balanced consecutive labeling via the edgeless construction.",
+        "preparer": "site-publication-3bc0471fe86d35b1bf39dc83d2a6509de5b7a789",
+        "reviewer": "site-review-yM8lTZFCt9oXW6u9U8O535ww1qBPpZEX_-ToL4A1hkY",
+        "source_sha256": "ac42e7fba029f66c88463e4b770015e7dfe27ebf7b0e0e790308eb19fbf030b5",
+        "target_digest": "8f13146e2c13f0c3378890cffc313f85b3858695ea6f891b72beac9dc9bfa94b"
+      },
       "source": {
         "authors": [
           "Roza Aceska",
@@ -37,7 +61,7 @@
         "revision": "3bc0471fe86d35b1bf39dc83d2a6509de5b7a789",
         "sha256": "ac42e7fba029f66c88463e4b770015e7dfe27ebf7b0e0e790308eb19fbf030b5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8f13146e2c13f0c3378890cffc313f85b3858695ea6f891b72beac9dc9bfa94b"
     }
   }
