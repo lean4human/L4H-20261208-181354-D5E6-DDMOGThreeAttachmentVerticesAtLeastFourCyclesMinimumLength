@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "the disjoint union of $p$ directed cycles of common length $L\\ge 3$",
+      "id": "cycle-domain",
+      "lean_fragment": "Fin p × Fin L",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The cycle vertices have a bijective labeling $h$ onto $\\{n+1,\\ldots,n+pL\\}$",
+      "id": "consecutive-labels",
+      "lean_fragment": "Set.BijOn offset Set.univ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All nonzero weight magnitudes are at most $n$, and exactly three distinct magnitudes occur.",
+      "id": "attachment-rule",
+      "lean_fragment": "(ThreeNodeOrnament.attachmentLabels offset).card = 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\sum_{x:w(x)=a}h(x)=\\sum_{x:w(x)=-a}h(x)$ for every used magnitude $a$",
+      "id": "signed-balance",
+      "lean_fragment": "ThreeNodeOrnament.labelSum n offset a = ThreeNodeOrnament.labelSum n offset (-a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In each case the stated length must be attained, and every feasible length must be at least that large.",
+      "id": "least-length",
+      "lean_fragment": "IsLeast (ThreeNodeOrnament.feasibleLengths p) (ThreeNodeOrnament.minimumLength p)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3bc0471fe86d35b1bf39dc83d2a6509de5b7a789",
+  "reading": {
+    "en": {
+      "contribution": "For exactly three attachment vertices and every cycle count p at least four, the proposition gives both attainment and the sharp lower bound for the common length.",
+      "credit": "Roza Aceska, McKailyn Lort, Allison Ripperger and Zach Wilcher pose Question 1.10 in arXiv:2611.10196v1. Corollary 2.3 gives the exact minimum for four cycles. The complete classification for p at least four is due to TrureTuring's fixed theorem threeNode_minimum_lengths_ge_four.",
+      "motivation": "Question 1.10 asks how short a common cycle can be when the cycle count and number of attachments are prescribed.",
+      "statement": "For each integer $p\\ge 4$, let $p\\overrightarrow{C_L}$ be the disjoint union of $p$ directed cycles of common length $L\\ge 3$. Call $L$ feasible if this union can be attached by the unshifted weighted sum to some finite difference distance magic oriented base with its given difference distance magic labeling, with exactly three base vertices incident to the added arcs and with the combined labeling still difference distance magic.\n\nDetermine the least feasible $L$ for every $p\\ge 4$. Prove that it equals $3$ when $4\\mid p$ or when $p$ is odd and $p\\ge 7$, and equals $4$ when $p=5$ or $p\\equiv 2\\pmod 4$. In each case the stated length must be attained, and every feasible length must be at least that large.",
+      "title": "Minimum common cycle length with three attachment vertices and at least four directed cycles"
+    },
+    "zh": {
+      "contribution": "本命题在恰有三个连接点且循环个数至少为四时给出确切的最短长度，同时要求可达构造和对一切可行长度成立的下界。",
+      "credit": "Roza Aceska、McKailyn Lort、Allison Ripperger 和 Zach Wilcher 在 arXiv:2611.10196v1 提出问题 1.10，推论 2.3 确定了四条循环时的最小值。其余情形随完整分类由 TrureTuring 的固定定理 threeNode_minimum_lengths_ge_four 给出。",
+      "motivation": "原文问题 1.10 问给定循环个数与连接点个数时，公共循环长度最小能达到多少。",
+      "statement": "对每个整数 $p\\ge 4$，令 $p\\overrightarrow{C_L}$ 为 $p$ 条公共长度为 $L\\ge 3$ 的有向循环的不交并。若存在某个有限差分距离魔术有向基图，使这些循环能以无平移加权和接到带有指定差分距离魔术标号的基图上，恰有三个基图顶点与新增弧关联，且合并后的标号仍为差分距离魔术标号，则称 $L$ 可行。\n\n求每个 $p\\ge 4$ 的最小可行 $L$。证明当 $4\\mid p$ 或 $p$ 为奇数且 $p\\ge 7$ 时，该最小值为 $3$。当 $p=5$ 或 $p\\equiv 2\\pmod 4$ 时，该最小值为 $4$。每种情形均须证明所给长度可以达到，且所有可行长度均不小于它。",
+      "title": "恰有三个连接点且至少有四条有向循环时的最小公共循环长度"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-181354-D5E6-DDMOGThreeAttachmentVerticesAtLeastFourCyclesMinimumLength",
+  "review_scope": {
+    "boundary_cases": "L begins at 3. For p equal to 4, 5, 6 and 7, the results are 3, 4, 4 and 3. The adjacent three-attachment entry covers p equal to 1, 2 and 3.",
+    "correspondence": {
+      "conclusion": "The exact minimum is 3 for multiples of four and odd counts at least seven, and 4 for five cycles and for counts congruent to two modulo four.",
+      "correspondence": "The Lean bijection exhausts the consecutive ornament labels. Used magnitudes index the attachments and the signed sums describe precisely the changes at base vertices. The edgeless base realizes the reverse implication. IsLeast includes attainment and minimality.",
+      "definitions": "Definitions 1.1–1.2 supply the signed weights and DDM labeling. Definitions 1.4–1.5 specify the unshifted join, consecutive labeling and attachment count.",
+      "hypotheses": "The directed cycles are disjoint and have a common length at least 3. Feasibility uses some finite oriented DDM base and retains its specified consecutive labeling.",
+      "reviewer": "site-review-yM8lTZFCt9oXW6u9U8O535ww1qBPpZEX_-ToL4A1hkY",
+      "scope": "Question 1.10 for exactly three attachments and all p at least 4. Corollary 2.3 settles p equal to 4 at the source. The fixed upstream theorem covers the entire present domain.",
+      "source_statement": "Question 1.10 asks the minimum common directed-cycle length for fixed p and s. This registration fixes s at 3 and ranges over p at least 4."
+    },
+    "dependencies": "Original arXiv v1 definitions and Theorem 1.7, Corollary 2.3 with Figure 4, plus WeightedSum.exists_cycleLabel_iff_attachment and Classification.threeNode_minimum_lengths_ge_four at the pinned TrureTuring revision.",
+    "domains": "Natural p, L and n, finite vertex set Fin p × Fin L, integer offset labels and integer signed weights.",
+    "nonvacuity": "The attained length is part of the target itself. An eligible oriented base exists for each balanced consecutive labeling via the edgeless construction.",
+    "preparer": "site-publication-3bc0471fe86d35b1bf39dc83d2a6509de5b7a789",
+    "reviewer": "site-review-yM8lTZFCt9oXW6u9U8O535ww1qBPpZEX_-ToL4A1hkY",
+    "source_sha256": "ac42e7fba029f66c88463e4b770015e7dfe27ebf7b0e0e790308eb19fbf030b5",
+    "target_digest": "8f13146e2c13f0c3378890cffc313f85b3858695ea6f891b72beac9dc9bfa94b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Roza Aceska",
+      "McKailyn Lort",
+      "Allison Ripperger",
+      "Zach Wilcher"
+    ],
+    "locator": "arXiv:2611.10196v1, Question 1.10 with s = 3 and p ≥ 4, under Definitions 1.4–1.5.",
+    "path": "README.md",
+    "prior_credit": "Aceska, Lort, Ripperger and Wilcher pose Question 1.10 and prove the exact minimum at p = 4, s = 3 in Corollary 2.3. Repeating the paper’s four-triangle construction in consecutive blocks gives attainment for positive multiples of four. The fixed TrureTuring declaration threeNode_minimum_lengths_ge_four proves the complete classification for p ≥ 4, including the odd counts and the cases with minimum four.",
+    "revision": "3bc0471fe86d35b1bf39dc83d2a6509de5b7a789",
+    "sha256": "ac42e7fba029f66c88463e4b770015e7dfe27ebf7b0e0e790308eb19fbf030b5"
+  },
+  "source_digest": "ac42e7fba029f66c88463e4b770015e7dfe27ebf7b0e0e790308eb19fbf030b5",
+  "sources": {
+    "README.md": {
+      "sha256": "ac42e7fba029f66c88463e4b770015e7dfe27ebf7b0e0e790308eb19fbf030b5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nabbrev ThreeNodeOrnament.Positions (p L : ℕ) := Fin p × Fin L\n\n/-- The base order cancels in the incoming label minus the outgoing label. -/\ndef ThreeNodeOrnament.cycleWeight {p L : ℕ} [NeZero L]\n    (offset : ThreeNodeOrnament.Positions p L → ℤ)\n    (x : ThreeNodeOrnament.Positions p L) : ℤ :=\n  offset (x.1, x.2 - 1) - offset (x.1, x.2 + 1)\n\n/-- Each distinct nonzero absolute weight uses the base vertex with that label. -/\ndef ThreeNodeOrnament.attachmentLabels {p L : ℕ} [NeZero L]\n    (offset : ThreeNodeOrnament.Positions p L → ℤ) : Finset ℤ :=\n  (Finset.univ.image fun x => |ThreeNodeOrnament.cycleWeight offset x|).erase 0\n\n/-- Sum the actual labels of the cycle vertices of signed internal weight a. -/\ndef ThreeNodeOrnament.labelSum {p L : ℕ} [NeZero L] (n : ℕ)\n    (offset : ThreeNodeOrnament.Positions p L → ℤ) (a : ℤ) : ℤ :=\n  ∑ x ∈ Finset.univ.filter (fun x => ThreeNodeOrnament.cycleWeight offset x = a),\n    ((n : ℤ) + offset x)\n\n/-- Feasible lengths for p disjoint cycles at exactly three sites under the unshifted sum.\nThe base order n is existential. An edgeless base realizes any balanced labeling. -/\ndef ThreeNodeOrnament.feasibleLengths (p : ℕ) : Set ℕ :=\n  {L | ∃ hL : 3 ≤ L, letI : NeZero L := ⟨by omega⟩\n    ∃ (n : ℕ) (offset : ThreeNodeOrnament.Positions p L → ℤ),\n      Set.BijOn offset Set.univ\n        (Set.Icc (1 : ℤ) (Fintype.card (ThreeNodeOrnament.Positions p L) : ℤ)) ∧\n      (ThreeNodeOrnament.attachmentLabels offset).card = 3 ∧\n      ∀ a ∈ ThreeNodeOrnament.attachmentLabels offset,\n        a ≤ (n : ℤ) ∧\n          ThreeNodeOrnament.labelSum n offset a = ThreeNodeOrnament.labelSum n offset (-a)}\n\ndef ThreeNodeOrnament.minimumLength (p : ℕ) : ℕ :=\n  if 4 ∣ p ∨ (Odd p ∧ 7 ≤ p) then 3 else 4\n\n/-- The exact minimum common length for every cycle count p ≥ 4. -/\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℕ, 4 ≤ p →\n    IsLeast (ThreeNodeOrnament.feasibleLengths p) (ThreeNodeOrnament.minimumLength p)\n",
+    "state": "preparing",
+    "target_digest": "8f13146e2c13f0c3378890cffc313f85b3858695ea6f891b72beac9dc9bfa94b"
+  },
+  "target_id": "proposition"
+}
