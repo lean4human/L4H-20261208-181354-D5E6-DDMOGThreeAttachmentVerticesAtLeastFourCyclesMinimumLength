@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "L equal to 3 is included and L less than 3 is excluded. The smallest p in scope is 4.",
+      "clause": "cycle-domain",
+      "conclusion": "The labeling has exactly p times L ornament vertices, with neither edges between cycles nor repeated vertices.",
+      "definitions": "The two coordinates index the directed cycles and their vertices. Their cyclic predecessor and successor supply the incoming and outgoing neighbors.",
+      "dependencies": "Definitions 1.1 and 1.5 specify oriented graph weights and the disjoint base and ornament.",
+      "hypotheses": "The lower bound 3 on L is part of membership in feasibleLengths and ensures a simple oriented cycle.",
+      "nonvacuity": "The four triangles in Figure 4 witness the first count in scope.",
+      "quantifiers": "Each natural p at least four is considered, with natural L varying over all possible cycle lengths.",
+      "scope_and_credit": "Question 1.10 of Aceska, Lort, Ripperger and Wilcher is specialized to s equal to 3 and p at least 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Base order is existential. Feasibility forces n to admit all three distinct positive attachment labels.",
+      "clause": "consecutive-labels",
+      "conclusion": "Each high label occurs exactly once across all the cycles and its signed sum contribution is n plus the offset.",
+      "definitions": "The Fintype.card in the target equals p times L. An offset is h minus n and hence takes the values 1 through p times L.",
+      "dependencies": "Definition 1.5 and WeightedSum.exists_cycleLabel_iff_attachment connect actual labels, offsets, and graph attachments.",
+      "hypotheses": "The original DDM labeling g is retained on the base. Definition 1.5 prescribes the consecutive high labels on the ornament.",
+      "nonvacuity": "An edgeless oriented base of the witnessed order n admits the consecutive DDM labeling.",
+      "quantifiers": "There exists a finite base order n and one bijection on all of Fin p × Fin L.",
+      "scope_and_credit": "The paper supplies the labeling convention and the declarations give the exact graph correspondence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For L at least 3 the predecessor and successor differ, so their bijective labels also differ.",
+      "clause": "attachment-rule",
+      "conclusion": "The image of absolute weights with 0 erased has cardinality exactly three and every member is at most n.",
+      "definitions": "The predecessor label minus the successor label cancels the common offset n. Magnitudes identify the base vertices via their distinct labels.",
+      "dependencies": "Definitions 1.1, 1.4 and 1.5 and the fixed theorem WeightedSum.exists_cycleLabel_iff_attachment.",
+      "hypotheses": "Under Definition 1.4 with shift zero, weight +a sends an arc to label a and weight -a receives an arc from label a.",
+      "nonvacuity": "The source Figure 4 uses magnitudes 1, 3 and 4 with a base of order at least 4.",
+      "quantifiers": "For each ornament vertex there is a cyclic internal weight, and each used positive magnitude must fit in the base order.",
+      "scope_and_credit": "The paper provides the unshifted weighted sum and exactly three attachments is the present specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero weights would add no arc. Each used magnitude contributes its own equation, with no restriction that the counts on each sign be equal.",
+      "clause": "signed-balance",
+      "conclusion": "The change of weight at the base vertex labeled a is the difference of the two label sums. The join is DDM exactly when all these differences vanish.",
+      "definitions": "labelSum filters by the signed internal integer weight and sums n plus the offset at each vertex.",
+      "dependencies": "Theorem 1.7 gives sufficiency. Necessity and the labeling correspondence are checked in WeightedSum.exists_cycleLabel_iff_attachment.",
+      "hypotheses": "Original DDM weights are zero. Each attached ornament vertex acquires an arc that makes its resulting weight zero.",
+      "nonvacuity": "A balanced labeling on an edgeless consecutive base realizes the join, while necessity holds on every eligible base with its original labeling.",
+      "quantifiers": "For every used magnitude a, the total actual labels on each signed side agree.",
+      "scope_and_credit": "The graph condition follows the unshifted attachment in the paper. The fixed formal equivalence justifies its arithmetic expression.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The successive counts 4, 5, 6 and 7 give 3, 4, 4 and 3. All remaining counts are covered by divisibility or the odd threshold.",
+      "clause": "least-length",
+      "conclusion": "The two components of IsLeast are membership in feasibleLengths and the lower bound within that set.",
+      "definitions": "minimumLength is 3 if four divides p or p is odd and at least seven. Its other branch is 4.",
+      "dependencies": "Corollary 2.3 and Figure 4 give the first minimum. The fixed Classification theorem transfers both IsLeast components through the graph equivalence.",
+      "hypotheses": "For p at least 4 the second branch consists exactly of p equal to 5 and p congruent to 2 modulo 4.",
+      "nonvacuity": "The fixed theorem constructs a labeling in each branch, including the four-cycle case already treated in the paper.",
+      "quantifiers": "For every p at least 4, feasibility is required at the displayed length and the lower bound applies to every feasible natural L.",
+      "scope_and_credit": "Credit the paper to Aceska, Lort, Ripperger and Wilcher and the complete p at least 4 classification to the fixed TrureTuring result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6b4881a8d138b08795a467a9074fc156636a4c30bfff7020e00391effcdcccce",
+  "repository": "lean4human/L4H-20261208-181354-D5E6-DDMOGThreeAttachmentVerticesAtLeastFourCyclesMinimumLength",
+  "reviewer_operation": "site-review-yM8lTZFCt9oXW6u9U8O535ww1qBPpZEX_-ToL4A1hkY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question 1.10, Definitions 1.1–1.2 and 1.4–1.5, and Theorem 1.7 determine the feasible-set semantics. The five audited clauses cover the range of p and L, the consecutive labeling, the unshifted attachment rule and exact count, the preservation of DDM weights, and the two sharp-minimum obligations. Corollary 2.3 establishes p equal to 4, and the pinned TrureTuring proof was independently compiled against the frozen target for all p at least 4.",
+  "source_digest": "ac42e7fba029f66c88463e4b770015e7dfe27ebf7b0e0e790308eb19fbf030b5",
+  "target_id": "proposition"
+}
